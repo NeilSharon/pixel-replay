@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelReplay — 16×16 Pixel Art Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>PIXEL_REPLAY<span>.JS</span></h1>
+      <p>16×16 DOM Pixel Art Studio with Branching Undo/Redo &amp; Time-Lapse Replay</p>
+    </header>
+
+    <!-- Toolbar -->
+    <section class="toolbar" aria-label="Drawing Tools">
+      <!-- Palette + Custom Color -->
+      <div class="tool-group">
+        <span class="group-label">Color</span>
+        <div id="palette" class="palette"></div>
+        <input type="color" id="color-picker" value="#facc15" title="Custom color picker" />
+      </div>
+
+      <!-- Tools -->
+      <div class="tool-group">
+        <span class="group-label">Tools</span>
+        <button type="button" id="btn-brush" class="btn active">Brush</button>
+        <button type="button" id="btn-eraser" class="btn">Eraser</button>
+      </div>
+
+      <!-- History -->
+      <div class="tool-group">
+        <span class="group-label">History</span>
+        <button type="button" id="btn-undo" class="btn" title="Ctrl+Z">Undo</button>
+        <button type="button" id="btn-redo" class="btn" title="Ctrl+Y">Redo</button>
+        <button type="button" id="btn-clear" class="btn danger">Clear Board</button>
+      </div>
+
+      <!-- Replay -->
+      <div class="tool-group">
+        <span class="group-label">Time-Lapse</span>
+        <select id="replay-speed" aria-label="Replay Speed">
+          <option value="1">1x Speed</option>
+          <option value="2">2x Speed</option>
+          <option value="4">4x Speed</option>
+        </select>
+        <button type="button" id="btn-replay" class="btn primary">Replay</button>
+        <button type="button" id="btn-export" class="btn">Export PNG</button>
+      </div>
+    </section>
+
+    <!-- 16×16 DOM Grid -->
+    <section class="canvas-wrapper">
+      <div id="pixel-grid" class="pixel-grid" role="grid" aria-label="16 by 16 pixel grid"></div>
+      <output id="status-bar" class="status-bar" aria-live="polite">
+        Ready — Click or drag to paint. Shortcuts: Ctrl+Z (Undo), Ctrl+Y (Redo).
+      </output>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
